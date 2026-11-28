@@ -3,3 +3,7 @@
 'Baseball6438.Erdos1052.large_stripped_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Baseball6438.Erdos1052.transfer_large_child' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Baseball6438.Erdos1052.unique_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Erdos1052.three_prime_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Erdos1052.terminal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Pell.trace_double' depends on axioms: [propext]
+'Baseball6438.Pell.trace_odd' depends on axioms: [propext]

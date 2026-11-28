@@ -22,6 +22,6 @@ g++ -O3 -std=c++17 ThirdPrime.cpp -lgmpxx -lgmp -o thirdprime
 ./thirdprime 13
 ```
 
-The first invocation checks the smaller condition r > 3. It enumerates 457,818 candidates, retains 2,793 and gives gcd 1. The exponent and the resulting trace differ between the two invocations.
+The first invocation checks the smaller condition r > 3. It enumerates 457,818 candidates, retains 2,793 and gives gcd 1. The second invocation retains 63,232 out of 7,251,591 candidates and also gives gcd 1. The exponent and the resulting trace differ between the two invocations.
 
-The third-prime numerical certificate is an external GMP calculation. The branches' required uniform bound on the exponent of 2 remains open.
+The third-prime numerical certificate is an external GMP calculation. The Lean file `ThirdPrimeRule.lean` states the arithmetic coverage and gcd hypotheses separately from the theorem deduced from them. The branches' required uniform bound on the exponent of 2 remains open.
