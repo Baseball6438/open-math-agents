@@ -25,7 +25,7 @@ python3 write_wheel_lean.py
 
 ## Build
 
-Use Lean 4.33.1 and the pinned formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. In that project, create a directory named OMAReductions and copy the merged upstream file reductions/Erdos1052.erdos_1052.R1.lean into it as R_Erdos1052_erdos_1052_R1.lean. Register the OMAReductions library in lakefile.toml as specified below if it is not already configured.
+Use Lean 4.33.1 and the pinned formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, which selects Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474. In that project, create a directory named OMAReductions and copy the merged upstream file reductions/Erdos1052.erdos_1052.R1.lean into it as R_Erdos1052_erdos_1052_R1.lean. Register the OMAReductions library in lakefile.toml as specified below if it is not already configured.
 
 ```toml
 [[lean_lib]]
@@ -41,7 +41,7 @@ lake build OMAReductions.R_Erdos1052_erdos_1052_R1
 lake env bash /absolute/path/to/research/erdos1052-764/check.sh
 ```
 
-The kernel prints the axioms of the final theorem. The project uses propext, Classical.choice and Quot.sound. The 764 restriction does not supply a uniform upper bound on the exponent of 2.
+Two project checks import the official unitary-perfect predicate directly. [Unitary764.lean](Unitary764.lean) also imports the unmodified merged R1 reduction. The audits are in [unitary-million.log](unitary-million.log) and [upstream-direct.log](upstream-direct.log). The kernel prints the axioms of the final theorem. The project uses propext, Classical.choice and Quot.sound. The 764 restriction does not supply a uniform upper bound on the exponent of 2.
 
 
 A second entry point spells out the sum over proper unitary divisors in the theorem itself. It uses the same two pinned definitions and just the declarations needed from the accepted R1 balance proof. This route needs the Mathlib cache and the two source files, and compiles with smaller imports. The extractor checks the SHA-256 hashes of both sources before selecting the declarations. From the pinned formal-conjectures directory, run
