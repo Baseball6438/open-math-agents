@@ -35,3 +35,5 @@ The source uses Lean 4.33.1 and the Mathlib revision pinned by formal-conjecture
 `Pell.lean` proves the general certificate implication and verifies binary powering in the quadratic ring. `Cofactor764.lean` and `Prime764.lean` also prove that every prime p dividing C is 1 modulo 1528 and that p+1 = 2·3ʲ·d implies d > 100,000. `Transport.lean` carries a witness from the cofactor to n. The million-threshold calculation is external exact integer arithmetic.
 
 This is a research contribution for the two exponent-764 leaves. The project's full finiteness statement is still open.
+
+The chain extends to a third prime r > 13 dividing q+1 and n. The exhaustive certificate checked 7,251,591 possibilities. See [third-prime.md](third-prime.md) and [third13.log](third13.log). The cofactor-only threshold 101 is also verified directly by the Lean kernel in Result764.lean.

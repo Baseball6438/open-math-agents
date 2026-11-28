@@ -1,0 +1,5 @@
+'Baseball6438.Pell.large_child_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Erdos1052.cutoff_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Erdos1052.large_stripped_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Erdos1052.transfer_large_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.Erdos1052.unique_source' depends on axioms: [propext, Classical.choice, Quot.sound]

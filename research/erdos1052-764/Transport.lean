@@ -15,13 +15,11 @@ private theorem odd_source {n r p : ℕ} (hn : n ≠ 0)
   exact (hp.dvd_mul.mp (hpr.trans hdiv)).resolve_left
     (fun h => hp2 ((Nat.prime_two.dvd_iff_eq hp.ne_one).mp h).symm)
 
-theorem transfer_large_child {n B : ℕ} (hn : n ≠ 0)
+theorem cofactor_prime_in_n {n p : ℕ} (hn : n ≠ 0)
     (balance : ∏ t ∈ n.primeFactors, (1+t^n.factorization t) = 2*n)
     (simple : ∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → ¬ p^2 ∣ n)
-    (he : n.factorization 3 % 1528 = 764) (hB : 3 ≤ B)
-    (witness : ∃ p q : ℕ, p.Prime ∧ p ∣ cofactor ∧ q.Prime ∧ q ∣ p+1 ∧ B < q) :
-    ∃ p q : ℕ, p.Prime ∧ p ∣ cofactor ∧ p ∣ n ∧ q.Prime ∧ q ∣ p+1 ∧ q ∣ n ∧ B < q := by
-  obtain ⟨p,q,hp,hpc,hq,hqp,hgt⟩ := witness
+    (he : n.factorization 3 % 1528 = 764) (hp : p.Prime) (hpc : p ∣ cofactor) :
+    p ∣ n ∧ n.factorization p = 1 := by
   have hp2 : p ≠ 2 := by
     rintro rfl
     have h : ¬ 2 ∣ cofactor := by decide +kernel
@@ -44,6 +42,16 @@ theorem transfer_large_child {n B : ℕ} (hn : n ≠ 0)
     have hnot := simple p hp hp2 hp3
     rw [hp.pow_dvd_iff_le_factorization hn] at hnot
     omega
+  exact ⟨hpn,hfp⟩
+
+theorem transfer_large_child {n B : ℕ} (hn : n ≠ 0)
+    (balance : ∏ t ∈ n.primeFactors, (1+t^n.factorization t) = 2*n)
+    (simple : ∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → ¬ p^2 ∣ n)
+    (he : n.factorization 3 % 1528 = 764) (hB : 3 ≤ B)
+    (witness : ∃ p q : ℕ, p.Prime ∧ p ∣ cofactor ∧ q.Prime ∧ q ∣ p+1 ∧ B < q) :
+    ∃ p q : ℕ, p.Prime ∧ p ∣ cofactor ∧ p ∣ n ∧ q.Prime ∧ q ∣ p+1 ∧ q ∣ n ∧ B < q := by
+  obtain ⟨p,q,hp,hpc,hq,hqp,hgt⟩ := witness
+  obtain ⟨hpn,hfp⟩ := cofactor_prime_in_n hn balance simple he hp hpc
   refine ⟨p,q,hp,hpc,hpn,hq,hqp,odd_source hn balance hp hpn hq (by omega) ?_,hgt⟩
   simpa [hfp, Nat.add_comm] using hqp
 
