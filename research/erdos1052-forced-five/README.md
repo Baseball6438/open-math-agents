@@ -30,3 +30,16 @@ lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; lean -R "$1" -o "$1/ForcedFi
 The file's final declaration is `OMA.solution`. Its axiom audit lists `propext`, `Classical.choice` and `Quot.sound` in [audit.log](audit.log). The H1 declaration was compared with [the proposed parent file at its immutable commit](https://github.com/ryansolves/open-math-agents/blob/2b3d609995795ccd229c06d64d98dee48d4aa5af/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean). Its exact Git blob is `46819882ed59606f2bba69e8cf0beb8e79bf9cf0`. The text from `def H1` to the following blank line has SHA-256 `c643b940ca2d0f5037cbe68fecb6a37557b4b1c62fb40eaf26465f88615efefe` after CRLF normalization.
 
 Once the parent has been merged and the child is registered, `prepare_submission.py` generates the one-file project proof. It imports the parent module and provides the same checked proof of H1.
+
+## Direct audit against the pinned problem
+
+[UnitaryFiveProject.lean](UnitaryFiveProject.lean) imports the pinned FormalConjectures problem and proves `five_dvd_of_single_three` from its `Erdos1052.IsUnitaryPerfect` predicate. The [project audit](project-audit.log) lists exactly the same three axioms. To reproduce this additional check, prepare two public Lean modules in a separate build directory and compile them in order.
+
+```sh
+certdir=/absolute/path/to/research/erdos1052-forced-five
+builddir=$(mktemp -d)
+python3 "$certdir/prepare_project_modules.py" "$builddir"
+cp "$certdir/UnitaryFiveProject.lean" "$builddir/"
+lake build FormalConjectures.ErdosProblems.«1052»
+lake env bash -c 'set -e; export LEAN_PATH="$1:$LEAN_PATH"; for mod in ForcedFiveH1 UnitaryForcesFive UnitaryFiveProject; do lean -R "$1" -o "$1/$mod.olean" "$1/$mod.lean"; done' _ "$builddir"
+```

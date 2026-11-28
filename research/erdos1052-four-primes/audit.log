@@ -1,0 +1,5 @@
+'Baseball6438.FourPrimes.cap_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.FourPrimes.cap_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.FourPrimes.cap_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.FourPrimes.cap_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baseball6438.FourPrimes.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]

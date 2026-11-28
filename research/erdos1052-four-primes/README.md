@@ -1,6 +1,6 @@
 # Four forced small primes when the exponent of two is 2 modulo 4
 
-Let n be unitary perfect with 3 as its only repeated odd prime. Set a = v₂(n) and e = v₃(n). If a ≥ 14, a ≡ 2 (mod 4), e ≥ 12 and e ≡ 4 (mod 8), then 11, 17, 23 and 31 all divide n. In particular, this applies to the e = 764 branch. The numerical inequalities below are certified with Python's exact rational arithmetic. The following adaptation of the path argument is a mathematical proof. The specialized estimate has not been formalized in Lean.
+Let n be unitary perfect with 3 as its only repeated odd prime. Set a = v₂(n) and e = v₃(n). If a ≥ 14, a ≡ 2 (mod 4), e ≥ 12 and e ≡ 4 (mod 8), then 11, 17, 23 and 31 all divide n. In particular, this applies to the e = 764 branch. The pinned Lean 4.33.1 kernel verifies every numerical bound in the table. Python independently reproduces them with exact rational arithmetic. The following adaptation of the path argument is a mathematical proof. The transfer from the four numerical bounds to the divisors of n is given in the written proof below.
 
 The path method and geometric cutoff are due to @ryansolves. The merged finite-set path lemma is by @adammcarter. For exponent 764, @heavydawson recorded the fixed 41-to-7 edge in desk note 191719. This calculation combines these facts with the source of 5 at the power of two.
 
@@ -28,3 +28,13 @@ For 1 ≤ u ≤ 16 and 0 ≤ v ≤ 10, multiply the resulting bound for every ca
 The remaining two components multiply the simple-prime product by (1+2⁻ᵃ)(1+3⁻ᵉ). Even the largest bound in the table, multiplied by (1+2⁻¹⁴)(1+3⁻¹²), is strictly below two. Unitary perfection requires equality to two, so each of the four omissions is impossible.
 
 Reproduce all eight strict inequalities with `python3 support_bound.py`. The computation allows composite candidates when trial division cannot exclude them. This can only increase the upper bound. The uniform upper bound on a remains open.
+
+
+## Lean arithmetic certificate
+
+[SupportCertificate.lean](SupportCertificate.lean) defines the path weights. The 16 Table files prove 64 exact row products, one for each possible omission and exponent of two in the small rectangle. [FourBounds.lean](FourBounds.lean) combines them and checks the final deficit. The [axiom audit](audit.log) records all five results. From the pinned formal-conjectures project with Mathlib available, run the following commands.
+
+```sh
+certdir=/absolute/path/to/research/erdos1052-four-primes
+lake env bash -c 'set -e; export LEAN_PATH="$1:$LEAN_PATH"; for f in "$1/SupportCertificate.lean" "$1"/Table*Part*.lean "$1/FourBounds.lean"; do lean -R "$1" -o "${f%.lean}.olean" "$f"; done' _ "$certdir"
+```
