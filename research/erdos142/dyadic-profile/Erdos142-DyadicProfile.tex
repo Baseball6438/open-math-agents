@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.86in,top=0.73in,bottom=0.73in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{172C39}
+\definecolor{accent}{HTML}{145C62}
+\definecolor{muted}{HTML}{465B64}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={How uniformly do extremal progression-free sets fill an interval?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{22pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\footnotesize\sffamily\color{muted}Erd\H{o}s 142\quad /\quad Research note}\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\newcommand{\heading}[1]{\vspace{6pt}\par{\sffamily\bfseries\color{accent}\large #1}\par}
+\newcommand{\disp}{\displaystyle}
+\newcommand{\rK}{r_k}
+\begin{document}\color{ink}
+{\sffamily\small\bfseries\color{accent}ADDITIVE COMBINATORICS\hfill 28 NOVEMBER 2026}\par\vspace{7pt}
+{\sffamily\bfseries\LARGE How uniformly do extremal progression-free sets fill an interval?}\par\vspace{2pt}
+Fix $k\ge3$. Let $r(n)=r_k(n)$ be the maximum size of a subset of $[1,n]$ containing no nonconstant $k$-term arithmetic progression, and set $r(0)=0$. Erd\H{o}s asks for the order of magnitude of $r(n)$. We prove a partial result about its variation within a given scale. Throughout, $\log$ is the natural logarithm.
+\heading{A finite estimate}
+Put $u_j=r(2^j)$ for $j\ge0$. At scale $2^j$ measure the largest discrepancy between the normalized size function and a straight line by
+\[
+ E_j=\max_{0\le m\le 2^j,\ m\in\mathbb Z}
+ \left|\frac{r(m)}{u_j}-\frac{m}{2^j}\right|.
+\]
+For every integer $J\ge1$,
+\begin{equation}
+\boxed{\quad \frac12\log\frac{2^J}{u_J}\ \le\ \sum_{j=1}^J E_j\ \le\
+ 4\log_2\frac{2^J}{u_J}\quad}.\label{eq:main}
+\end{equation}
+In particular, for any $\varepsilon>0$, at most $24\sqrt{J}/\varepsilon$ of the first $J$ exponents have $E_j>\varepsilon$. The bound holds uniformly for every $k\ge3$. Page 2 strengthens this to a block of exponents beginning at any starting point.
+\heading{Proof of the finite estimate}
+Splitting an interval in two gives $r(n+m)\le r(n)+r(m)$. Monotonicity now yields
+$u_j\le u_{j+1}\le 2u_j$. We also have $r(4n)\ge2r(n)$ for $n\ge1$. Indeed, put copies of an extremal set in $[1,n]$ and $[2n+1,3n]$. An increasing $k$-term progression meeting both blocks has a step of at least $n+1$ across the gap and another step of at most $n-1$ inside one block. Hence $u_{j+2}\ge2u_j$.
+
+Write $a_j=2u_j-u_{j+1}$ and $S_j=\sum_{h<j}a_h$, where $h$ starts at zero. We claim
+\begin{equation}
+ \left|r(m)-m u_j/2^j\right|\le S_j\qquad(0\le m\le2^j).\label{eq:strip}
+\end{equation}
+For the upper bound use induction on $j$, starting with $m=0,1$. Set $H=2^j$. The upper estimate $r(m)\le m u_j/H+S_j$ extends to $H<m\le2H$ by splitting $m=H+(m-H)$ and applying subadditivity. Replacing its slope $u_j/H$ by $u_{j+1}/(2H)$ raises the upper error by at most $m a_j/(2H)\le a_j$, giving the induction step. The lower estimate follows by applying the upper estimate to $2^j-m$ and using $u_j\le r(m)+r(2^j-m)$.
+
+Taking $m=2^{j-1}$ in $E_j$ gives $E_j\ge a_{j-1}/(2u_j)$. Since $x-1\ge\log x$, summing this inequality with $x=2u_{j-1}/u_j$ gives the lower half of \eqref{eq:main}. For the upper half, sum \eqref{eq:strip} in the opposite order:
+\[
+ \sum_{j=1}^J E_j\le\sum_{h=0}^{J-1}\frac{a_h}{u_{h+1}}
+ \sum_{j=h+1}^{J}\frac{u_{h+1}}{u_j}
+ \le 4\sum_{h=0}^{J-1}\frac{a_h}{u_{h+1}} .
+\]
+The inner sum is at most $1+1+\tfrac12+\tfrac12+\cdots=4$ by two-step growth. Finally $x-1\le\log_2 x$ on $[1,2]$ by concavity. Apply this with $x=2u_h/u_{h+1}$ and telescope, using $u_0=1$.\hfill$\square$
+\newpage
+{\sffamily\small\bfseries\color{accent}UNIFORMITY IN THE STARTING SCALE}\par
+\heading{Where the square-root bound comes from}
+Here is a short version of Behrend's construction giving explicit constants. For $J\ge1$ let $d=\lfloor\sqrt J\rfloor$ and $B=2^{d-1}$. Partition the $B^d$ vectors in $\{0,\ldots,B-1\}^d$ by their squared Euclidean norm. Some sphere contains at least $B^d/(dB^2)$ vectors since there are at most $1+d(B-1)^2\le dB^2$ squared norms.
+
+Read each vector on this sphere as a base-$2B$ integer and add one. The results lie in $[1,(2B)^d]\subseteq[1,2^J]$. An equation $x+z=2y$ between the encoded integers implies the same equation coordinate by coordinate, because neither side has a carry after undoing the common shift by one. A sphere has no two distinct points whose midpoint is on the same sphere. This gives a three-progression-free set and hence a $k$-progression-free set for every $k\ge3$.
+
+Consequently $\log_2 u_J\ge d^2-3d+2-\log_2 d$. Using $J-d^2\le2d$ gives
+\[
+ \log_2(2^J/u_J)\le 6\sqrt J,\qquad
+ \sum_{j=1}^{J}E_j\le 24\sqrt J .
+\]
+The stated bound on the number of exceptional exponents follows by summing $E_j$ over those with $E_j>\varepsilon$.
+\heading{The exceptional scales cannot cluster arbitrarily}
+For integers $Q\ge0$, $L\ge1$, the following estimate is independent of the starting scale $2^Q$:
+\begin{equation}
+\boxed{\qquad\sum_{j=Q+1}^{Q+L}E_j\;\le\;8+24\sqrt{L-1}.\qquad}\label{eq:window}
+\end{equation}
+To see this, write $D_j=u_j E_j$. The same one-step argument as in (2), starting from the exact error $D_j$, gives $D_{j+1}\le D_j+a_j$. Iterating from $Q$ and reversing the sums as on page 1 yields
+\[
+ \sum_{j=Q+1}^{Q+L}E_j
+ \le 4 E_Q + 4\log_2\frac{2^L u_Q}{u_{Q+L}} .
+\]
+Indeed, the contribution from $D_Q$ is at most $D_Q\sum_{j>Q}1/u_j\le4E_Q$, and the inner sum for each new deficit is bounded by the same geometric series. Also $E_Q\le1$.
+
+It remains to bound the density loss over this particular window. For $H,M\ge1$, there is a product bound
+\[
+ r_k(2HM)\ge r_k(H)\,r_k(M).
+\]
+Take extremal sets $A\subset[0,H-1]$ and $B\subset[0,M-1]$ and form $A+2HB$. All $|A||B|$ sums are distinct. In an arithmetic progression of these sums, the second difference of three consecutive low digits is a multiple of $2H$ of absolute value at most $2H-2$. It vanishes. The low and high digits thus both form arithmetic progressions. At least one of them is nonconstant, contradicting the choice of $A$ or $B$ (reverse a decreasing progression if necessary). A shift by one puts the set inside $[1,2HM]$.
+
+Set $H=2^Q$ and $M=2^{L-1}$. Then $u_{Q+L}\ge u_Q u_{L-1}$, and
+$\log_2(2^L u_Q/u_{Q+L})\le1+6\sqrt{L-1}$. For $L=1$ use $u_0=1$.
+This proves \eqref{eq:window}.
+
+\newpage
+{\sffamily\small\bfseries\color{accent}CONSEQUENCES FOR EXTREMAL SETS}\par
+\heading{What this says about individual extremizers}
+Suppose $2^{j-1}<N\le2^j$, $A\subseteq[1,N]$ is an extremal set, and $0\le m\le N$. Then
+\begin{equation}
+ \left|\frac{|A\cap[1,m]|}{r(N)}-\frac mN\right|\le4E_j.\label{eq:prefix}
+\end{equation}
+In fact, comparing both $r(m)$ and $r(N)$ with the line of slope $u_j/2^j$ gives
+$|r(m)-(m/N)r(N)|\le2E_j u_j$. The prefix contains at most $r(m)$ points of $A$, and the complementary suffix contains at most $r(N-m)$. Those two bounds place the prefix count within $2E_j u_j$ of $(m/N)r(N)$. Finally $u_j\le2r(N)$ by monotonicity and subadditivity. This proves \eqref{eq:prefix} simultaneously for every prefix and every extremizer.
+
+For example, fix a tolerance $\eta>0$. In any block of $L$ consecutive ranges $(2^{j-1},2^j]$, the number containing even one extremizer and one prefix for which the left side of \eqref{eq:prefix} exceeds $\eta$ is at most
+\[
+ \min\!\left\{L,\,\frac{32+96\sqrt{L-1}}{\eta}\right\}.
+\]
+Indeed, each such range has $E_j>\eta/4$ and is counted using \eqref{eq:window}. For fixed $\eta$, the exceptional fraction therefore tends to zero uniformly in the block's starting point. In particular, every sufficiently long block contains a scale at which all extremizers are balanced to the specified tolerance.
+\heading{What is still missing}
+The normalized profile can be close to linear while its slope $u_j/2^j$ continues to fall. To obtain the requested $\Theta$ bound one needs an explicit function that estimates the height $u_j$ within constant factors. Already for $k=3$, the known upper and lower estimates have different exponents in the density loss. For example, the known lower estimate of Behrend type and the upper estimate of Raghavan cited below both allow $N\exp[-(\log N)^{1/4}]$ and $N\exp[-(\log N)^{1/3}]$ as possible growth scales at $k=3$. Their ratio tends to infinity. Both also have asymptotically linear normalized profiles: for fixed $0<t\le1$ and $0<\alpha<1$, $(\log(tN))^\alpha-(\log N)^\alpha\to0$. This illustrates the information about the height still missing.
+
+{\footnotesize\color{muted}\textbf{References.}
+T. F. Bloom, \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problem \#142}.
+K. O'Bryant, \href{https://arxiv.org/abs/0811.3057}{Sets of integers that do not contain long arithmetic progressions} (2011), for Behrend's method and refinements.
+R. Raghavan, \href{https://arxiv.org/abs/2603.27045}{Improved Bounds for 3-Progressions} (2026).
+\par\textbf{Verification.} The accompanying Lean 4.33.1 file proves both integer inequalities in (2) for every natural-valued subadditive function vanishing at zero. It also verifies the separated-copy lemma and the digit midpoint identity used on page 2. It verifies the arithmetic step transferring the profile bounds to prefix counts. The logarithmic and window estimates have written proofs in this note.}
+\end{document}
