@@ -11,6 +11,8 @@ Let an odd prime be **simple** when it divides $n$ exactly once. Write $a=v_2(n)
 
 The proof uses integer inequalities in [verify.py](verify.py). [FiveSupplier.lean](FiveSupplier.lean) proves the two small-component tests in Lean 4.33.1. The full partial theorem is a paper proof with an executable arithmetic certificate. The general finiteness question and the existence of a further example in this restricted family remain open here.
 
+The same estimates give bounds for arbitrarily many simple primes. If $a$ is odd, at least eight odd primes occur exactly once. If also neither 9 nor 25 divides $n$, at least nineteen do. [General bounds and proof](odd-index.md)
+
 ## Forcing the four primes
 
 The product identity for unitary perfection is
