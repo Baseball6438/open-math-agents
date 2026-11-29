@@ -5,11 +5,11 @@ Let an odd prime be **simple** when it divides $n$ exactly once. Write $a=v_2(n)
 **Partial theorem.** Suppose $n$ is unitary perfect, has at most four simple odd primes and is outside the five known examples. Then
 
 1. Its simple odd primes are exactly $3,5,7,13$.
-2. $a$ is a multiple of four and $a\ge16$.
+2. $a$ is a multiple of four and $a\ge28$.
 3. $11^2\parallel n$, $61^2\mid n$, and at least one of $17^2\parallel n$ or $19^2\parallel n$ holds.
-4. Exactly one prime-power component $p^e\parallel n$ has $5\mid p^e+1$. It has $e=2$, $p<500$, and $25\nmid p^2+1$. These conditions leave 36 candidate odd primes outside the simple set.
+4. Exactly one prime-power component $p^e\parallel n$ has $5\mid p^e+1$. It has $e=2$, $p<500$, and $25\nmid p^2+1$. The shifts supplying 5 and 13 are distinct. The certificate leaves 30 candidates for $p$. If $p$ differs from 17 and 23, then $31^2\parallel n$ supplies 13, and $37^2\mid n$.
 
-The proof uses integer inequalities in [verify.py](verify.py). [FiveSupplier.lean](FiveSupplier.lean) proves the small-component exponent test in Lean 4.33.1. The full partial theorem is a paper proof with an executable arithmetic certificate. The general finiteness question and the existence of a further example in this restricted family remain open here.
+The proof uses integer inequalities in [verify.py](verify.py). [FiveSupplier.lean](FiveSupplier.lean) proves the two small-component tests in Lean 4.33.1. The full partial theorem is a paper proof with an executable arithmetic certificate. The general finiteness question and the existence of a further example in this restricted family remain open here.
 
 ## Forcing the four primes
 
@@ -66,8 +66,39 @@ Consequently an odd component supplying 5 must exist and must satisfy $p^e<25000
 
 Finally, if $a=12$, the binary shift forces the repeated primes 17 and 241. If the supplier is different from 17, then 17 cannot be an exact square, so 19 must be one. Its shift forces 181. The repeated primes $11,61,17,241,19,181$ and the separate supplier exceed the six allowed. The supplier is distinct from these six because only 17 among them has square congruent to $ -1\pmod5$. If 17 is the supplier, its shift forces 29. The five mandatory repeated bases are $11,17,29,61,241$. Any sixth component of size less than $23^2$ would have to be $19^2$, forcing a seventh base 181. Even giving the sixth component the full weight $1+1/23^2$ and giving the five mandatory bases their square weights, the total including the binary factor is below two. Hence $a\ge16$.
 
+## Excluding the binary exponents 16, 20 and 24
+
+Fix one of these exponents $a$ and the prime square $q^2$ supplying 5. After deleting $q^2$, at most $a-7$ repeated components remain. The same largest-component calculation as above leaves the candidates in the table. The increasing-component enumeration in [fixed_exponents.py](fixed_exponents.py) uses Dolcruz's method, specialized to a known binary component, four known simple primes, and a known square supplying 5. This implementation uses deterministic integer arithmetic throughout. [Dolcruz's fixed-count enumeration](https://github.com/Dolcruz/open-math-agents/blob/6c8e6b6287b31e68a8c27cc1cdbf1111486a024d/research/unitary625/unitary_fixed_count.py)
+
+| $a$ | Eligible $q$ | Search states in the same order |
+|---:|---|---|
+| 16 | 17, 23 | 30, 12 |
+| 20 | 17, 23, 37, 47 | 1,197, 53, 30, 21 |
+| 24 | 17, 23, 37, 47, 53 | 30,181, 361, 89, 32, 47 |
+
+Start with $2^a$, the four simple primes, $11^2$ and $q^2$. Include $19^2$ whenever $q\ne17$, since $17^2+1$ would otherwise supply an extra 5. Write the remaining required abundance as a reduced fraction $A/B$. Every prime power dividing $B$ must occur in the remaining components with at least that exponent. These primes cannot have been chosen already. Each remaining component costs at least one copy of 2 from $A$, so enumerate every remaining count $k$ between zero and $v_2(A)$.
+
+When $A>B$ and $k\ge2$, put $h=A-B$. The least remaining component $x$ satisfies
+$$
+ B/h < x \le Ak/h-1 .
+$$
+The strict lower bound follows from $1+1/x<A/B$. For the upper bound, $B/A\ge(1-1/(x+1))^k\ge1-k/(x+1)$. For any prospective least value $t$, round each obligatory prime power up to the first of its powers at least $t$ and of exponent at least two. Assign all remaining slots the value $t$. If the resulting product falls below $A/B$, the whole interval from $t$ upwards is impossible. This test is monotone.
+
+If every slot is obligatory, enumerate powers of just these bases. With one free slot, an optional base $p$ must have $p^e+1$ supported on selected and obligatory primes, since it is coprime to $p$. The exponents on selected primes cannot exceed their valuations in $A$. At 2 reserve at least one unit for each subsequent slot. Enumerating these possible shifts and retaining proper prime powers covers the free slot. With more free slots, enumerate all proper prime powers in the interval. Divide the target by each chosen abundancy and continue with larger components.
+
+For one slot, the only possible value is $B/h$. With two slots and an obligatory prime, select its component $x$ without prescribing which of the two is larger. The identity $(hx-B)(hy-B)=AB$ gives $x\le(AB+B)/h$, and then $y=B(x+1)/(hx-B)$ is tested exactly. If there is no obligatory prime, the ordinary increasing search still applies. A complete exact match would raise an exception. All rows completed without one, so the next possible multiple of four is 28.
+
+## The separate component supplying 13
+
+Now $a\ge28$ and $4\mid a$. The binary shift cannot supply 13 because powers of $2^4$ modulo 13 cycle through 3, 9 and 1. The four simple shifts also miss 13, so an outside odd component must supply it.
+
+When both 5 and 13 are unavailable to the other shifts, their remaining product, including $128/65$, is below $1.998054$ by the same certificate at cutoff $50{,}000$. If the two suppliers coincided, their square base would be at least 47 by the list of 36. Even restoring $1+1/47^2$ and the binary factor $1+2^{-28}$ leaves the product below two. This eliminates 47, 73, 83, 317 and 463. The earlier stripped-product ceiling $1.9999914$ also eliminates 487 now that $a\ge28$.
+
+If the 5-supplier has base at least 37, restore its weight using $1+1/37^2$. Even a further factor $1+1/5000$ leaves the product below two, including the binary factor. The distinct component supplying 13 must therefore have size below 5000, must avoid 3, 5 and 7 in its shift, and must have exponent at least two. The unique possibility is $31^2$, since $31^2+1=2\cdot13\cdot37$. The prime 37 must itself be repeated. The only candidate bases below 37 are 17 and 23.
+
+
 ## Reproduction and scope
 
-Run `python3 verify.py` and `lean FiveSupplier.lean`. An independent check of the four critical bounds is available in [crosscheck.py](crosscheck.py). It uses a different cutoff, rigorous logarithmic estimates, and direct selection of the best one or two prime contributions. The main Python program prints exact fractions and the 36 candidates. The Lean file uses the standard library and the pinned Lean version 4.33.1. Its theorem depends only on `propext` and `Quot.sound`.
+Run `python3 verify.py`, `python3 fixed_exponents.py` and `lean FiveSupplier.lean`. An independent check of the four critical bounds is available in [crosscheck.py](crosscheck.py). It uses a different cutoff, rigorous logarithmic estimates, and direct selection of the best one or two prime contributions. The main Python program prints exact fractions and the final 30 candidates. The Lean file uses the standard library and the pinned Lean version 4.33.1. Its two theorems depend only on `propext` and `Quot.sound`.
 
-The existing project reduction proves a classification with at most three simple odd primes. This argument treats the next possible count. It leaves the 36 square bases as necessary candidates, with the other exponents and the number of other primes still unrestricted. [Project reduction R2](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R2.lean)
+The existing project reduction proves a classification with at most three simple odd primes. This argument treats the next possible count. It leaves the 30 square bases as necessary candidates, with the other exponents and the number of other primes still unrestricted. [Project reduction R2](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R2.lean)

@@ -152,7 +152,22 @@ def main():
     possible = [p for p in primes if 11 <= p < 500 and p not in SIMPLE
                 and (p*p + 1) % 5 == 0 and (p*p + 1) % 25 != 0]
     assert len(possible) == 36
-    print('Candidate square bases:', possible)
+    # The fixed-exponent search in fixed_exponents.py establishes a >= 28.
+    binary = 1 + Fraction(1, 2**28)
+    assert maximum * binary * (1 + Fraction(1,487**2)) < 2
+    empty = odd_product_bound(primes,50_000,{3:0,5:0,7:0,13:0})
+    double = [p for p in possible if (p*p+1)%13 == 0]
+    assert min(double) == 47
+    assert empty * binary * (1 + Fraction(1,47**2)) < 2
+    finalists = [p for p in possible if p < 487 and p not in double]
+    assert len(finalists) == 30
+    assert empty * binary * (1 + Fraction(1,37**2)) * (1 + Fraction(1,5000)) < 2
+    small_thirteen = [(p,e) for p in primes if 11 <= p < 71 and p != 13
+                      for e in (2,3) if p**e < 5000 and (p**e+1)%13 == 0
+                      and all((p**e+1)%m for m in (3,5,7))]
+    assert small_thirteen == [(31,2)]
+    assert 31**2+1 == 2*13*37
+    print('Candidate square bases after the 13 test:', finalists)
 
     # At a=12, if the five-supplier is 17 the mandatory repeated bases are
     # 11, 17, 29, 61 and 241. A sixth component smaller than 23^2 can
