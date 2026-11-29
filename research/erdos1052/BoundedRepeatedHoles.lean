@@ -1,4 +1,5 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1
+import OMAReductions.R_Erdos1052_erdos_1052_R4
 import Mathlib.NumberTheory.Multiplicity
 
 /-! On odd-multiple progressions of binary exponents, a unitary perfect number
@@ -215,7 +216,33 @@ theorem bounded_repeated_hole (a b K : ℕ) (hb : 0 < b) :
   have hcard := Finset.card_le_card hsub
   omega
 
+/-- If the number of repeated odd prime divisors of unitary perfect numbers is
+uniformly bounded (the exact hypothesis `R4.H2`), then every arithmetic
+progression of binary exponents contains a positive-period subprogression
+which contains no binary exponent of a unitary perfect number. -/
+theorem repeated_bound_implies_progression_gap
+    (hB : OMA.R_Erdos1052_erdos_1052_R4.H2) (a b : ℕ) (hb : 0 < b) :
+    ∃ M : ℕ, 0 < M ∧ M ≡ a [MOD b] ∧
+      ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →
+        ¬ padicValNat 2 n ≡ M [MOD 2*b*M] := by
+  classical
+  obtain ⟨K,hK⟩ := hB
+  obtain ⟨M,hM,hMb,hforce⟩ := bounded_repeated_hole a b K hb
+  refine ⟨M,hM,hMb,?_⟩
+  intro n hn hclass
+  have hsub :
+      n.primeFactors.filter (fun p => p ≠ 2 ∧ p^2 ∣ n) ⊆
+        n.primeFactors.filter (fun p => p ≠ 2 ∧ 2 ≤ n.factorization p) := by
+    intro p hp
+    obtain ⟨hpf,hpne,hp2⟩ := Finset.mem_filter.mp hp
+    apply Finset.mem_filter.mpr
+    refine ⟨hpf,hpne,?_⟩
+    exact ((Nat.prime_of_mem_primeFactors hpf).pow_dvd_iff_le_factorization hn.2.ne').mp hp2
+  have hle := Finset.card_le_card hsub
+  exact (not_lt_of_ge (hle.trans (hK n hn))) (hforce n hn hclass)
+
 end PrimePowerWindows
 #print axioms PrimePowerWindows.many_prime_powers
 #print axioms PrimePowerWindows.every_progression
 #print axioms PrimePowerWindows.bounded_repeated_hole
+#print axioms PrimePowerWindows.repeated_bound_implies_progression_gap
