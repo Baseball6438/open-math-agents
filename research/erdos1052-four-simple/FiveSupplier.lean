@@ -1,4 +1,5 @@
 import Std
+import Mathlib.Data.Nat.Prime.Defs
 
 namespace FourSimple
 
@@ -68,16 +69,12 @@ theorem thirteen_supplier {p e : Nat}
   have cell := List.all_eq_true.mp row e (List.mem_range.mpr he4)
   exact (of_decide_eq_true cell) hp hpOdd hp3 hp7 he hsize h13 h3 h5 h7
 
-/-- A transparent trial-division predicate, used only for the finite certificate below. -/
-def primeTrial (r : Nat) : Bool :=
-  decide (2 ≤ r) && (List.range r).all (fun d => decide (2 ≤ d → r % d ≠ 0))
-
 set_option maxRecDepth 10000 in
 set_option synthInstance.maxSize 10000 in
 /-- After the size and distinct-supplier bounds, these are the only possible
-trial-division-certified prime bases for the component whose shift supplies five. -/
+prime bases for the component whose shift supplies five. -/
 theorem five_supplier_candidates {p : Nat}
-    (hp : primeTrial p = true) (hlo : 11 ≤ p) (hne : p ≠ 13) (hhi : p < 487)
+    (hp : p.Prime) (hlo : 11 ≤ p) (hne : p ≠ 13) (hhi : p < 487)
     (h5 : (p ^ 2 + 1) % 5 = 0) (h25 : (p ^ 2 + 1) % 25 ≠ 0)
     (h13 : (p ^ 2 + 1) % 13 ≠ 0) :
     p = 17 ∨ p = 23 ∨ p = 37 ∨ p = 53 ∨ p = 67 ∨ p = 97 ∨
@@ -86,7 +83,7 @@ theorem five_supplier_candidates {p : Nat}
     p = 277 ∨ p = 283 ∨ p = 313 ∨ p = 337 ∨ p = 347 ∨ p = 353 ∨
     p = 367 ∨ p = 373 ∨ p = 383 ∨ p = 397 ∨ p = 433 ∨ p = 467 := by
   let ok (r : Nat) : Bool := decide (
-    primeTrial r = true → 11 ≤ r → r ≠ 13 → (r ^ 2 + 1) % 5 = 0 → (r ^ 2 + 1) % 25 ≠ 0 →
+    r.Prime → 11 ≤ r → r ≠ 13 → (r ^ 2 + 1) % 5 = 0 → (r ^ 2 + 1) % 25 ≠ 0 →
     (r ^ 2 + 1) % 13 ≠ 0 →
     r = 17 ∨ r = 23 ∨ r = 37 ∨ r = 53 ∨ r = 67 ∨ r = 97 ∨
     r = 103 ∨ r = 113 ∨ r = 127 ∨ r = 137 ∨ r = 163 ∨ r = 167 ∨
