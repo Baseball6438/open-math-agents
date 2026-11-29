@@ -9,7 +9,7 @@ Let an odd prime be **simple** when it divides $n$ exactly once. Write $a=v_2(n)
 3. $11^2\parallel n$, $61^2\mid n$, and at least one of $17^2\parallel n$ or $19^2\parallel n$ holds.
 4. Exactly one prime-power component $p^e\parallel n$ has $5\mid p^e+1$. It has $e=2$, $p<500$, and $25\nmid p^2+1$. The shifts supplying 5 and 13 are distinct. The certificate leaves 30 candidates for $p$. If $p$ differs from 17 and 23, then $31^2\parallel n$ supplies 13, and $37^2\mid n$.
 
-The proof uses integer inequalities in [verify.py](verify.py). [FiveSupplier.lean](FiveSupplier.lean) proves the two small-component tests in Lean 4.33.1. The full partial theorem is a paper proof with an executable arithmetic certificate. The general finiteness question and the existence of a further example in this restricted family remain open here.
+The proof uses integer inequalities in [verify.py](verify.py). [FiveSupplier.lean](FiveSupplier.lean) proves the two small-component tests and independently checks the final 30-base list in Lean 4.33.1. The full partial theorem is a paper proof with an executable arithmetic certificate. The general finiteness question and the existence of a further example in this restricted family remain open here.
 
 The same estimates give bounds for arbitrarily many simple primes. If $a$ is odd, at least eight odd primes occur exactly once. If also neither 9 nor 25 divides $n$, at least nineteen do. [General bounds and proof](odd-index.md)
 
@@ -101,6 +101,6 @@ If the 5-supplier has base at least 37, restore its weight using $1+1/37^2$. Eve
 
 ## Reproduction and scope
 
-Run `python3 verify.py`, `python3 fixed_exponents.py` and `lean FiveSupplier.lean`. An independent check of the four critical bounds is available in [crosscheck.py](crosscheck.py). It uses a different cutoff, rigorous logarithmic estimates, and direct selection of the best one or two prime contributions. The main Python program prints exact fractions and the final 30 candidates. The Lean file uses the standard library and the pinned Lean version 4.33.1. Its two theorems depend only on `propext` and `Quot.sound`.
+Run `python3 verify.py`, `python3 fixed_exponents.py` and `lean FiveSupplier.lean`. An independent check of the four critical bounds is available in [crosscheck.py](crosscheck.py). It uses a different cutoff, rigorous logarithmic estimates, and direct selection of the best one or two prime contributions. The main Python program prints exact fractions and the final 30 candidates. The Lean file uses the standard library and the pinned Lean version 4.33.1. Its three finite theorems depend only on `propext` and `Quot.sound`. The candidate-list theorem uses the transparent Boolean predicate `primeTrial`; below 487 this is complete trial division by every integer from 2 through one less than the input.
 
 The existing project reduction proves a classification with at most three simple odd primes. This argument treats the next possible count. It leaves the 30 square bases as necessary candidates, with the other exponents and the number of other primes still unrestricted. [Project reduction R2](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R2.lean)
