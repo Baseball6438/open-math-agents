@@ -61,9 +61,9 @@ def register_bounds():
     print('Register bounds checked; 263 candidates and 18 oversized boxes.', flush=True)
 
 
-def close_terminal(q, v):
+def close_terminal(q, v, *, inert=True):
     tested = 0
-    for h, t, suffix in states('61', E, q, v):
+    for h, t, suffix in states('61', E, q, v, inert=inert):
         assert h != 'free', (q, v, suffix)
         augmented = P + [suffix]
         data = prep(augmented)

@@ -21,9 +21,10 @@ def nodes(E,k):
    while pow(2,b,q**(v+1))==q**(v+1)-1:v+=1
    if v%2:z.append((q,v));walk(b*q,m*q,b)
  walk(2**k,m,0);return tuple(z)
-def states(tag,E,q,v):
+def states(tag,E,q,v,*,inert=True):
  P=paths[tag];V=sum(P,[]);I=prod(x for p in P for x in p[:-1]);M=prod(V);N=prod(x+1 for x in V);child={x:y for p in P for x,y in zip(p,p[1:])}
- t=1
+ # An inert terminal needs an odd register valuation. A split terminal allows any valuation.
+ t=1 if inert else 0
  while q**((t+1)//2)<=E:
   x=q**(t+v);trace=[];u=N;w=M
   while x>1:
@@ -39,7 +40,7 @@ def states(tag,E,q,v):
    if u>=2*w:break
    trace.append(x);x+=1;x//=x&-x
   else:yield ('free',t,list(reversed(trace)))
-  t+=2
+  t+=2 if inert else 1
 if __name__=='__main__':
  import sys
  E=2**int(sys.argv[1]);G=[]
