@@ -15,7 +15,8 @@ def possible_power(q):
     return True
 
 
-def forest(b, parent=0, frozen=(), cap=None, exact=False):
+def forest(b, parent=0, frozen=(), cap=None, exact=False, *,
+           residue_one=False, allow_three=False):
     """Return the level at which the outward cover is empty."""
     target = 1 << b
     starts = (1, parent) if parent else (1,)
@@ -25,10 +26,14 @@ def forest(b, parent=0, frozen=(), cap=None, exact=False):
         following = []
         for registers, den, num, count in states:
             def add(q, tracks, den, num, count):
+                if residue_one and q % 3 != 1:
+                    return None
                 if not possible_power(q) or gcd(q, den) != 1:
                     return None
                 if parent:
-                    if q in (3, parent) or gcd(q, parent**3 // gcd(q, parent**3)) != 1:
+                    if q == parent or (q == 3 and not allow_three):
+                        return None
+                    if gcd(q, parent**3 // gcd(q, parent**3)) != 1:
                         return None
                     if parent == 3 and q % 3 == 0 and q < 27:
                         return None
